@@ -1,0 +1,378 @@
+/* ═══════════════════════════════════════════════
+   GAMBLER QUEEN  —  style.css
+   To change the photo: swap images/profile.jpg
+   ═══════════════════════════════════════════════ */
+
+/* ── RESET & TOKENS ─────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-deep:      #0a0612;
+  --bg-card:      #12091e;
+  --bg-card2:     #160b25;
+  --gold:         #d4a017;
+  --gold-light:   #f0c040;
+  --gold-shine:   #ffe080;
+  --purple-vivid: #9b30ff;
+  --rose:         #e84393;
+  --white:        #f5f0ff;
+  --muted:        #9585b0;
+  --border:       rgba(212,160,23,0.18);
+  --radius-card:  28px;
+  --radius-item:  14px;
+}
+
+/* ── BODY ───────────────────────────────────── */
+body {
+  background: var(--bg-deep);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', sans-serif;
+  padding: 24px 16px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* subtle bg glow */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% -10%, rgba(155,48,255,.18) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 80% 100%, rgba(212,160,23,.10) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 10%  80%, rgba(232,67,147,.08) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── CARD ───────────────────────────────────── */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  width: 100%;
+  max-width: 480px;
+  padding: 40px 32px 36px;
+  position: relative;
+  z-index: 1;
+  border: 1px solid var(--border);
+  box-shadow:
+    0 0 0 1px rgba(155,48,255,.08),
+    0 8px 60px rgba(0,0,0,.6),
+    inset 0 0 80px rgba(155,48,255,.07);
+}
+
+/* corner gems */
+.card::before,
+.card::after {
+  content: '◆';
+  position: absolute;
+  color: var(--gold);
+  opacity: .3;
+  font-size: 10px;
+}
+.card::before { top: 14px;    left:  18px; }
+.card::after  { bottom: 14px; right: 18px; }
+
+/* ── AVATAR ─────────────────────────────────── */
+.avatar-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.avatar-ring {
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  padding: 3px;
+  background: conic-gradient(from 0deg, #d4a017, #9b30ff, #e84393, #f0c040, #d4a017);
+  animation: spin-ring 6s linear infinite;
+  box-shadow: 0 0 24px rgba(212,160,23,.4), 0 0 48px rgba(155,48,255,.2);
+}
+
+@keyframes spin-ring { to { transform: rotate(360deg); } }
+
+.avatar-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--bg-deep);
+}
+
+/* ── PROFILE PHOTO ──────────────────────────── */
+/* To swap the photo:
+     1. Put new image in /images/
+     2. Change src in index.html  */
+.avatar-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;   /* keeps face visible */
+  display: block;
+}
+
+.online-dot {
+  position: absolute;
+  bottom: 4px;
+  right: calc(50% - 54px + 4px);
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #22c55e;
+  border: 2.5px solid var(--bg-card);
+  box-shadow: 0 0 8px #22c55e;
+}
+
+/* ── NAME ───────────────────────────────────── */
+.crown {
+  font-size: 22px;
+  text-align: center;
+  margin-top: 4px;
+  filter: drop-shadow(0 0 8px rgba(212,160,23,.6));
+}
+
+.queen-name {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  background: linear-gradient(135deg, var(--gold-shine) 0%, var(--gold) 45%, var(--gold-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-align: center;
+  margin-top: 14px;
+  line-height: 1.2;
+}
+
+/* ── TAGS ───────────────────────────────────── */
+.tags {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  padding: 6px 18px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .5px;
+  font-family: 'Cinzel', serif;
+}
+
+.tag-gold {
+  background: linear-gradient(135deg, #7c4f00, #c8860a);
+  color: var(--gold-shine);
+  border: 1px solid rgba(212,160,23,.4);
+  box-shadow: 0 0 12px rgba(212,160,23,.2);
+}
+
+.tag-purple {
+  background: linear-gradient(135deg, #4a1277, #9b30ff);
+  color: #e8d0ff;
+  border: 1px solid rgba(155,48,255,.4);
+  box-shadow: 0 0 12px rgba(155,48,255,.2);
+}
+
+/* ── MEMBERS PILL ───────────────────────────── */
+.members-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-card2);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 10px 24px;
+  margin: 18px auto 0;
+  width: fit-content;
+  font-size: 14px;
+  color: var(--white);
+  font-weight: 500;
+}
+
+.members-pill .icon  { color: var(--gold); font-size: 16px; }
+.members-pill strong { color: var(--gold-light); }
+
+/* ── CTA BUTTON ─────────────────────────────── */
+.cta-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 17px 24px;
+  margin-top: 24px;
+  border-radius: var(--radius-item);
+  border: none;
+  cursor: pointer;
+  font-family: 'Cinzel', serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #fff;
+  text-decoration: none;
+  background: linear-gradient(90deg, #9b30ff 0%, #e84393 50%, #d4a017 100%);
+  background-size: 200% 100%;
+  animation: shimmer-btn 3s ease infinite;
+  box-shadow: 0 4px 30px rgba(155,48,255,.4), 0 0 0 1px rgba(255,255,255,.06);
+  transition: transform .15s, box-shadow .15s;
+}
+
+.cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 40px rgba(155,48,255,.55);
+}
+
+@keyframes shimmer-btn {
+  0%   { background-position: 0%   50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0%   50%; }
+}
+
+/* ── FEATURE LIST ───────────────────────────── */
+.features {
+  list-style: none;
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--bg-card2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-item);
+  padding: 14px 18px;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.feature-item:hover {
+  border-color: rgba(212,160,23,.35);
+  box-shadow: 0 0 20px rgba(212,160,23,.07);
+}
+
+.feature-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4a1277, #9b30ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  box-shadow: 0 0 12px rgba(155,48,255,.3);
+}
+
+.feature-text {
+  font-size: 14px;
+  color: var(--white);
+  font-weight: 500;
+  letter-spacing: .2px;
+}
+
+/* ── STATS GRID ─────────────────────────────── */
+.stats-grid {
+  background: var(--bg-card2);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  margin-top: 24px;
+  overflow: hidden;
+}
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(212,160,23,.08);
+}
+
+.stat-row:last-child { border-bottom: none; }
+
+.stat-label {
+  font-size: 13.5px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stat-label .suit { color: var(--gold); opacity: .5; font-size: 11px; }
+
+.stat-value {
+  font-family: 'Cinzel', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--gold-light);
+  text-shadow: 0 0 12px rgba(212,160,23,.4);
+}
+
+/* ── DESCRIPTION ────────────────────────────── */
+.desc {
+  margin-top: 26px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.desc p        { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+.desc p strong { color: var(--white); font-weight: 500; }
+
+/* ── DIVIDER ────────────────────────────────── */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+  opacity: .25;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.divider-icon { font-size: 12px; color: var(--gold); letter-spacing: 4px; }
+
+/* ── FOOTER ─────────────────────────────────── */
+.telegram-note {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 16px;
+  letter-spacing: .3px;
+}
+
+.telegram-note span { color: var(--gold); font-style: italic; }
+
+.footer-note {
+  text-align: center;
+  font-size: 11px;
+  color: rgba(149,133,176,.45);
+  margin-top: 10px;
+  letter-spacing: .5px;
+  font-family: 'Cinzel', serif;
+}
+
+/* ── RESPONSIVE ─────────────────────────────── */
+@media (max-width: 520px) {
+  .card { padding: 32px 20px 28px; border-radius: 20px; }
+  .queen-name { font-size: 20px; }
+}
